@@ -196,12 +196,12 @@ def _open_or_create_workbook(path: Path) -> Workbook:
 def _ensure_formats(ws) -> None:
     """
     Ensure formatting for:
-      - Date column: YYYY-MM-DD
-      - Price columns: 0.000 (3 decimals)
+      - Date column: YYYY-MM-DD (centered)
+      - Price columns: Euro fr-BE, right-aligned
     """
     # Formats
-    date_fmt = "yyyy-mm-dd"
-    price_fmt = "0.000"
+    date_fmt = "dd/mm/yyyy"
+    price_fmt = "# ##0,000 [$€-80C]"
 
     max_row = ws.max_row
     if max_row < 2:
@@ -217,7 +217,7 @@ def _ensure_formats(ws) -> None:
         for c in (2, 3, 4):
             cell = ws.cell(row=r, column=c)
             cell.number_format = price_fmt
-            cell.alignment = Alignment(horizontal="center")
+            cell.alignment = Alignment(horizontal="right")
 
 
 def append_prices_xlsx(xlsx_path: Path, prices: EcoPrices) -> None:
